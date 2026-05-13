@@ -61,9 +61,15 @@ export default function Home() {
     try {
       // Convert genMode to resolution and dimension to ratio for backend
       const res = genMode.includes('720p') ? '720p' : '480p';
-      let lenParam = 120; // 5s * 24fps
-      if (duration === '8s') lenParam = 192;
-      if (duration === '10s') lenParam = 240;
+      let baseLen = 120; // 5s * 24fps
+      if (duration === '8s') baseLen = 192;
+      if (duration === '10s') baseLen = 240;
+
+      // Auto-balance length theo độ nặng để tránh job quá lâu trên máy local.
+      const stepScale = Math.max(0.5, Math.min(1, 20 / Math.max(steps, 1)));
+      const resScale = res === '720p' ? 0.7 : 1;
+      const ratioScale = (dimension === '9:16' || dimension === '2:3' || dimension === '4:5') ? 0.85 : 1;
+      const lenParam = Math.max(24, Math.round(baseLen * stepScale * resScale * ratioScale));
       
       const response = await axios.post(`http://127.0.0.1:8000/api/generate?prompt=${encodeURIComponent(prompt)}&resolution=${res}&ratio=${dimension}&steps=${steps}&length=${lenParam}`);
       setJobId(response.data.job_id);

@@ -43,7 +43,7 @@ def create_wan_workflow(prompt: str, seed: int = None, width: int = 832, height:
             "class_type": "KSampler",
             "inputs": {
                 "seed": seed,
-                "steps": 30,
+                "steps": steps,
                 "cfg": 6.0,
                 "sampler_name": "uni_pc",
                 "scheduler": "simple",
@@ -180,11 +180,15 @@ async def startup_event():
 @app.post("/api/generate")
 async def generate(prompt: str, resolution: str = "720p", ratio: str = "16:9", steps: int = 30, length: int = 33, seed: int = None):
     # Determine dimensions based on ratio
-    width, height = 832, 480 # Default
+    width, height = 832, 480 # Default (16:9)
     if ratio == "9:16":
         width, height = 480, 832
     elif ratio == "1:1":
         width, height = 640, 640
+    elif ratio == "2:3":
+        width, height = 512, 768
+    elif ratio == "4:5":
+        width, height = 576, 720
         
     workflow = create_wan_workflow(prompt, seed=seed, width=width, height=height, length=length, steps=steps)
     
