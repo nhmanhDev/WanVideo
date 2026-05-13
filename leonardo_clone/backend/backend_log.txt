@@ -1,0 +1,15 @@
+INFO:     Started server process [95170]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54796 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:54806 - "WebSocket /ws" [accepted]
+INFO:     connection open
+Connected to ComfyUI websocket as 56cd083c-0d33-497c-9c62-67729889635f
+INFO:     127.0.0.1:59674 - "POST /api/generate?prompt=A%20slow%20timelapse%20video%20of%20a%20single%20white%20poppy%20flower%20blooming%20gracefully%2C%20starting%20from%20a%20tight%20bud&resolution=720p&ratio=9:16&steps=20&length=120 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:59676 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50692 - "GET /api/video/leonardo_mvp_00006.mp4 HTTP/1.1" 206 Partial Content
